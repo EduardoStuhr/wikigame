@@ -196,6 +196,10 @@ export default function App() {
     setPendingKind(kind);
     setRoomError(null);
 
+    if (import.meta.env.PROD) {
+      navigatePath('/sala/' + crypto.randomUUID().slice(0,8))
+      return
+    }
     const res = await fetch('/api/rooms', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
