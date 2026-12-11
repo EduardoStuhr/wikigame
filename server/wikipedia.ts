@@ -1,9 +1,9 @@
-import * as cheerio from 'cheerio';
+import * as cheerio from 'cheerio/slim';
 import sanitizeHtml from 'sanitize-html';
 import type { ArticlePayload, WikiSearchResult } from '../shared/types.ts';
 
 const WIKI_API_URL = 'https://pt.wikipedia.org/w/api.php';
-const USER_AGENT = 'WikiRaceBR/1.0 (https://pt.wikipedia.org; jogo educativo multiplayer)';
+const USER_AGENT = 'WikiRaceBR/1.0 (https://wikigame-8ey.pages.dev; jogo educativo multiplayer)';
 
 const BLOCKED_NAMESPACES = new Set([
   'arquivo',
@@ -106,7 +106,7 @@ export interface CachedArticle extends ArticlePayload {
 }
 
 const ARTICLE_CACHE = new Map<string, CachedArticle>();
-const MAX_CACHE_ENTRIES = 250;
+const MAX_CACHE_ENTRIES = 12;
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export function normalizeWikiTitle(raw: string): string {
@@ -587,7 +587,7 @@ export async function getRandomPlayableArticlePair(): Promise<{
   }
 
   // Ensure start article actually parses with abundant links; fallback cleanly if needed
-  while (candidates.length < 2) {
+  for (let i=0; i<8 && candidates.length < 2; i++) {
     const pick = FALLBACK_RICH_ARTICLES[Math.floor(Math.random() * FALLBACK_RICH_ARTICLES.length)];
     const resolved = await resolveCanonicalArticle(pick);
     if (resolved && !seen.has(resolved.pageId)) {
@@ -597,7 +597,7 @@ export async function getRandomPlayableArticlePair(): Promise<{
   }
 
   return {
-    start: candidates[0],
-    target: candidates[1],
+    start: candidates[0] ?? (()=>{throw new Error('Wikipédia indisponível')})(),
+    target: candidates[1] ?? (()=>{throw new Error('Wikipédia indisponível')})(),
   };
 }
