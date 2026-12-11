@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0F0F12;
+  --color-surface: #17171C;
+  --color-surface-elevated: #1F1F26;
+  --color-ivory: #F2EFE9;
+  --color-stone-muted: #9E988E;
+  --color-amber-accent: #E59A38;
+  --color-amber-bright: #F2B055;
+  --color-emerald-win: #2F9E66;
+}
+
+@layer base {
+  html {
+    background-color: #0F0F12;
+    color: #F2EFE9;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Editorial Wikipedia Reading Canvas */
+.wiki-article-prose {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: #E7E3DA;
+  letter-spacing: 0.008em;
+}
+
+.wiki-article-prose p {
+  margin-bottom: 1.15em;
+}
+
+.wiki-article-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #F2EFE9;
+  margin-top: 2.1rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+.wiki-article-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #F2EFE9;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.wiki-article-prose h4 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #D2CCC0;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.wiki-article-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.wiki-article-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.wiki-article-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.wiki-article-prose dl {
+  margin-bottom: 1.15rem;
+}
+
+.wiki-article-prose dt {
+  font-weight: 600;
+  color: #F2EFE9;
+  margin-top: 0.6rem;
+}
+
+.wiki-article-prose dd {
+  padding-left: 1.1rem;
+  margin-bottom: 0.4rem;
+  color: #CFCAC0;
+}
+
+.wiki-article-prose blockquote {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(242, 239, 233, 0.12);
+  border-bottom: 1px solid rgba(242, 239, 233, 0.12);
+  font-style: italic;
+  color: #D9D3C7;
+}
+
+.wiki-article-prose .wiki-internal-link {
+  color: #EAB056;
+  text-decoration: underline;
+  text-decoration-color: rgba(234, 176, 86, 0.38);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  border-radius: 2px;
+  padding: 0 1px;
+  transition: color 140ms ease, background-color 140ms ease, text-decoration-color 140ms ease;
+  cursor: pointer;
+}
+
+.wiki-article-prose .wiki-internal-link:hover {
+  color: #FFD185;
+  background-color: rgba(229, 154, 56, 0.14);
+  text-decoration-color: #FFD185;
+}
+
+.wiki-article-prose .wiki-internal-link:focus-visible {
+  outline: 2px solid #E59A38;
+  outline-offset: 2px;
+}
+
+.wiki-article-prose .wiki-infobox,
+.wiki-article-prose .wiki-table {
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background-color: #15151A;
+  border: 1px solid rgba(242, 239, 233, 0.1);
+  display: block;
+  overflow-x: auto;
+}
+
+.wiki-article-prose .wiki-infobox th,
+.wiki-article-prose .wiki-infobox td,
+.wiki-article-prose .wiki-table th,
+.wiki-article-prose .wiki-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.wiki-article-prose .wiki-infobox th,
+.wiki-article-prose .wiki-table th {
+  color: #C7C1B6;
+  font-weight: 600;
+  background-color: rgba(242, 239, 233, 0.03);
+}
+
+.wiki-article-prose .wiki-infobox caption,
+.wiki-article-prose .wiki-table caption {
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #F2EFE9;
+  text-align: left;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B2B33;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D3D48;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

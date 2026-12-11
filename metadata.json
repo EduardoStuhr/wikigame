@@ -1,0 +1,6 @@
+{
+  "name": "WikiRace BR",
+  "description": "Jogo multiplayer online em tempo real de Corrida de Wikipédia em português com salas via link compartilhável e modo treino solo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
